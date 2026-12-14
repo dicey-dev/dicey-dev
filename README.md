@@ -8,28 +8,23 @@
 
 | Project | What it does | Stack |
 | :--- | :--- | :--- |
-| [**`dicey-home`**](https://github.com/dicey-dev/dicey-home) | Search apps, run commands and manage workspaces from one Omarchy dashboard. | `QML` · `v0.2.0` |
-| [**`dicey-bar`**](https://github.com/dicey-dev/dicey-bar) | Hover over the clock to reveal extra widgets without moving the time. | `QML` · `v0.2.0` |
-| [**`dicey-skills`**](https://github.com/dicey-dev/dicey-skills) | Edit a skill once and use it across Claude Code, Codex and OpenCode. | `Python` |
+| [**`dicey-bar`**](https://github.com/dicey-dev/dicey-bar) | Floating-island Omarchy status bar with tray drawer, built-in Displays panel, and hover-expanding center island. | `QML` · `v0.2.0` |
+| [**`dicey-home`**](https://github.com/dicey-dev/dicey-home) | Full-screen command palette, live search, notifications, and workspace hub for Omarchy. | `QML` · `v0.2.0` |
+| [**`dicey-skills`**](https://github.com/dicey-dev/dicey-skills) | Edit a coding-agent skill once and sync it across Claude Code, Codex, and OpenCode. | `Python` |
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/dicey-dev/dicey-bar">
-        <img src="./assets/dicey-bar.webp" alt="Dicey Bar: floating-island status bar hover demo" width="100%" />
-      </a>
-      <br />
-      <sub><a href="https://github.com/dicey-dev/dicey-bar"><b>dicey-bar</b></a> · <a href="./assets/dicey-bar.mp4">full MP4</a></sub>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/dicey-dev/dicey-home">
-        <img src="./assets/dicey-home.webp" alt="Dicey Home: command palette and search demo" width="100%" />
-      </a>
-      <br />
-      <sub><a href="https://github.com/dicey-dev/dicey-home"><b>dicey-home</b></a> · <a href="./assets/dicey-home.mp4">full MP4</a></sub>
-    </td>
-  </tr>
-</table>
+#### [`dicey-bar`](https://github.com/dicey-dev/dicey-bar)
+
+<a href="https://github.com/dicey-dev/dicey-bar">
+  <img src="./assets/dicey-bar.webp" alt="Dicey Bar demo: right-island tray drawer, built-in Displays panel, and hover-expanding center island" width="100%" />
+</a>
+
+#### [`dicey-home`](https://github.com/dicey-dev/dicey-home)
+
+<a href="https://github.com/dicey-dev/dicey-home">
+  <img src="./assets/dicey-home.webp" alt="Dicey Home demo: live search, submenu navigation, and full-screen Omarchy command center" width="100%" />
+</a>
+
+---
 
 <p>
   <img src="./assets/landscape.png" alt="Sunset mountain ridge drawn from sample weekly contributions" width="100%" />
