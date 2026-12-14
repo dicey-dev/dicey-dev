@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Render the pixel-art sunset contribution ridge for github.com/dicey-dev.
+"""Render the pixel-art sunset contribution ridge + live stats HUD for github.com/dicey-dev.
 
 Fetches the past 52 weeks of public GitHub contributions via GraphQL (using
 GITHUB_TOKEN in CI or `gh auth token` locally) and writes assets/landscape.png.
-Deterministic for a given contribution vector so CI only commits when counts change.
+Deterministic for a given contribution calendar so CI only commits when counts change.
 """
 import json
 import math
 import os
 import subprocess
-import sys
 import urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -32,7 +31,7 @@ def get_token() -> str:
         raise RuntimeError("Set GITHUB_TOKEN or log in with `gh auth login`.") from exc
 
 
-def fetch_weekly_contributions(username: str, token: str) -> tuple[list[int], int]:
+def fetch_contributions(username: str, token: str) -> dict:
     query = """
     query($login: String!) {
       user(login: $login) {
@@ -41,6 +40,7 @@ def fetch_weekly_contributions(username: str, token: str) -> tuple[list[int], in
             totalContributions
             weeks {
               contributionDays {
+                date
                 contributionCount
               }
             }
@@ -64,14 +64,37 @@ def fetch_weekly_contributions(username: str, token: str) -> tuple[list[int], in
         data = json.loads(resp.read().decode("utf-8"))
     if "errors" in data:
         raise RuntimeError(f"GraphQL error: {data['errors']}")
+
     cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
-    # Ensure exactly 53 columns (424px / 8px)
+    raw_weeks = cal["weeks"]
+    weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in raw_weeks]
+    days = [d["contributionCount"] for w in raw_weeks for d in w["contributionDays"]]
+
     if len(weeks) < 53:
         weeks = [0] * (53 - len(weeks)) + weeks
     elif len(weeks) > 53:
         weeks = weeks[-53:]
-    return weeks, int(cal["totalContributions"])
+
+    best_streak = cur = 0
+    for c in days:
+        if c > 0:
+            cur += 1
+            if cur > best_streak:
+                best_streak = cur
+        else:
+            cur = 0
+
+    return {
+        "weeks": weeks,
+        "total": int(cal["totalContributions"]),
+        "peak_week": max(weeks) if weeks else 0,
+        "peak_idx": max(range(len(weeks)), key=lambda i: weeks[i]) if weeks else 0,
+        "active_weeks": sum(1 for v in weeks if v > 0),
+        "total_weeks": len(weeks),
+        "active_days": sum(1 for c in days if c > 0),
+        "max_day": max(days) if days else 0,
+        "best_streak": best_streak,
+    }
 
 
 def hex_rgba(h: str) -> tuple[int, int, int, int]:
@@ -92,26 +115,35 @@ def lerp_color(c0: tuple[int, int, int], c1: tuple[int, int, int], f: float) -> 
     )
 
 
-def load_mono_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    candidates = [
-        "/usr/share/fonts/TTF/JetBrainsMono-Regular.ttf",
-        "/usr/share/fonts/TTF/DejaVuSansMono.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
-        "/usr/share/fonts/liberation/LiberationMono-Regular.ttf",
-    ]
+def load_mono_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    candidates = (
+        [
+            "/usr/share/fonts/TTF/JetBrainsMono-Bold.ttf",
+            "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+            "/usr/share/fonts/liberation/LiberationMono-Bold.ttf",
+        ]
+        if bold
+        else [
+            "/usr/share/fonts/TTF/JetBrainsMono-Regular.ttf",
+            "/usr/share/fonts/TTF/DejaVuSansMono.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+            "/usr/share/fonts/liberation/LiberationMono-Regular.ttf",
+        ]
+    )
     for path in candidates:
         if os.path.exists(path):
             return ImageFont.truetype(path, size)
     return ImageFont.load_default()
 
 
-def render_canvas(weeks: list[int], t: float = 0.0) -> Image.Image:
+def render_canvas(weeks: list[int], peak_idx: int, t: float = 0.0) -> Image.Image:
     peak = max(weeks) if weeks else 0
     if peak <= 0:
         ridge = [76] * len(weeks)
     else:
-        # Gentle 0.82 power curve preserves strict monotonic ordering while keeping lower weeks visible
         ridge = [76 - round(39 * ((v / peak) ** 0.82)) for v in weeks]
 
     img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
@@ -208,6 +240,13 @@ def render_canvas(weeks: list[int], t: float = 0.0) -> Image.Image:
         if x % 2 == 0:
             rect(x, 78 - rnd() * 6, 2, 9, "#222243")
 
+    # Subtle glowing summit beacon on the peak week
+    if peak > 0:
+        px_peak = peak_idx * 8 + 4
+        py_peak = ridge[peak_idx]
+        rect(px_peak - 1, py_peak - 2, 3, 1, "#ffb95799")
+        rect(px_peak, py_peak - 3, 1, 3, "#fff4cf")
+
     # Water and sunset reflections
     for y in range(82, H):
         water_col = "#9e567b" if y < 85 else ("#664570" if y < 92 else ("#40355f" if y < 101 else "#282545"))
@@ -250,30 +289,44 @@ def render_canvas(weeks: list[int], t: float = 0.0) -> Image.Image:
     return img
 
 
-def compose_card(canvas: Image.Image, total: int) -> Image.Image:
+def compose_card(canvas: Image.Image, stats: dict) -> Image.Image:
     cw, ch = W * SCALE, H * SCALE
     upscaled = canvas.resize((cw, ch), Image.Resampling.NEAREST)
-    footer_h = 64
+    footer_h = 104
     card_w = cw
     card_h = ch + footer_h
     radius = 20
 
-    # Transparent outer with rounded dark card + 2px border
     card = Image.new("RGBA", (card_w, card_h), (18, 20, 25, 255))
     card.paste(upscaled, (0, 0))
 
     draw = ImageDraw.Draw(card)
-    font = load_mono_font(23)
-    left_text = f"Weekly contributions · {total} in the past year"
-    right_text = "Higher peaks mean more contributions"
-    pad_x = 26
-    ty = ch + (footer_h - 26) // 2
-    draw.text((pad_x, ty), left_text, fill=(160, 167, 183, 255), font=font)
-    rb = draw.textbbox((0, 0), right_text, font=font)
-    rw = rb[2] - rb[0]
-    draw.text((card_w - pad_x - rw, ty), right_text, fill=(255, 186, 148, 255), font=font)
+    # Subtle separator between lake and HUD strip
+    draw.line((0, ch, card_w, ch), fill=(39, 46, 58, 255), width=2)
 
-    # Apply rounded corners + subtle border
+    font_label = load_mono_font(18, bold=False)
+    font_val = load_mono_font(30, bold=True)
+    font_sub = load_mono_font(18, bold=False)
+
+    avg_wk = stats["total"] / max(1, stats["total_weeks"])
+    items = [
+        ("CONTRIBUTIONS · 1Y", f"{stats['total']:,}", f"{avg_wk:.1f}/wk avg", (236, 230, 218, 255)),
+        ("ACTIVE WEEKS", f"{stats['active_weeks']}/{stats['total_weeks']}", "weekly ridge", (123, 224, 195, 255)),
+        ("PEAK WEEK", f"{stats['peak_week']}", f"max {stats['max_day']}/day", (255, 185, 87, 255)),
+        ("ACTIVE DAYS", f"{stats['active_days']}", f"best streak {stats['best_streak']}d", (255, 186, 148, 255)),
+    ]
+
+    col_w = card_w // len(items)
+    for idx, (label, val, sub, val_col) in enumerate(items):
+        x0 = idx * col_w
+        if idx > 0:
+            draw.line((x0, ch + 18, x0, card_h - 18), fill=(39, 46, 58, 255), width=2)
+        px = x0 + 30
+        draw.text((px, ch + 18), label, fill=(139, 148, 158, 255), font=font_label)
+        draw.text((px, ch + 46), val, fill=val_col, font=font_val)
+        vb = draw.textbbox((px, ch + 46), val, font=font_val)
+        draw.text((vb[2] + 14, ch + 56), sub, fill=(160, 167, 183, 255), font=font_sub)
+
     mask = Image.new("L", (card_w, card_h), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, card_w - 1, card_h - 1), radius=radius, fill=255)
     out = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
@@ -286,12 +339,16 @@ def compose_card(canvas: Image.Image, total: int) -> Image.Image:
 
 def main() -> None:
     token = get_token()
-    weeks, total = fetch_weekly_contributions(USERNAME, token)
-    canvas = render_canvas(weeks, t=0.0)
-    card = compose_card(canvas, total)
+    stats = fetch_contributions(USERNAME, token)
+    canvas = render_canvas(stats["weeks"], stats["peak_idx"], t=0.0)
+    card = compose_card(canvas, stats)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     card.save(OUT_PATH, optimize=True)
-    print(f"Rendered {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} KB) — {total} contributions across {len(weeks)} weeks")
+    print(
+        f"Rendered {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} KB) — "
+        f"{stats['total']} contributions, {stats['active_weeks']}/{stats['total_weeks']} active weeks, "
+        f"peak {stats['peak_week']}/wk, {stats['active_days']} active days (streak {stats['best_streak']}d)"
+    )
 
 
 if __name__ == "__main__":
