@@ -33,10 +33,4 @@
       </a>
     </td>
   </tr>
-  <tr>
-    <td>
-      <a href="https://github.com/dicey-dev/dicey-skills"><b>dicey-skills</b></a> &nbsp;·&nbsp; <code>Python</code> &nbsp;<code>17 skills</code><br />
-      <sub>Write a coding-agent skill once and symlink it across Claude Code, Codex, and OpenCode.</sub>
-    </td>
-  </tr>
 </table>
