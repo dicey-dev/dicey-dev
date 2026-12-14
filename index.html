@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Divy Vinayak · dicey-dev</title>
+    <link rel="stylesheet" href="profile.css" />
+    <script defer src="terminal.js"></script>
+    <script defer src="landscape.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="workspace">
+        <section class="identity panel" aria-label="Profile">
+          <div class="mark" aria-hidden="true">
+            <svg viewBox="0 0 46 46" width="46" height="46">
+              <rect
+                x="3"
+                y="3"
+                width="40"
+                height="40"
+                rx="9"
+                fill="none"
+                stroke="var(--amber)"
+                stroke-width="2"
+              />
+              <circle cx="14" cy="14" r="3.6" fill="var(--amber)" />
+              <circle cx="32" cy="14" r="3.6" fill="currentColor" />
+              <circle cx="23" cy="23" r="3.6" fill="var(--mint)" />
+              <circle cx="14" cy="32" r="3.6" fill="currentColor" />
+              <circle cx="32" cy="32" r="3.6" fill="var(--amber)" />
+            </svg>
+          </div>
+          <div>
+            <h1>Divy Vinayak</h1>
+            <a href="https://github.com/dicey-dev">@dicey-dev ↗</a>
+          </div>
+          <p id="bio">Came here for the joy of programming. Joy and programming both left the chat.</p>
+        </section>
+
+        <section class="tree panel" aria-label="Virtual files">
+          <div class="bar"><b>tree</b> ~ <span>click to run</span></div>
+          <div id="files"></div>
+        </section>
+
+        <section class="terminal panel" aria-label="Simulated terminal">
+          <div id="output" role="log" aria-label="Command history" tabindex="0"></div>
+          <label class="entry">
+            <span class="prompt"></span>
+            <input
+              aria-label="Terminal command"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="go"
+              placeholder="Type help to explore"
+            />
+          </label>
+        </section>
+      </div>
+
+      <figure class="panel" id="landscape">
+        <canvas
+          width="424"
+          height="110"
+          tabindex="0"
+          aria-label="Weekly contributions as mountain peaks. Use the arrow keys to explore."
+        ></canvas>
+        <figcaption>
+          <span>Weekly contributions · sample data</span><output id="readout"></output>
+        </figcaption>
+      </figure>
+
+      <section id="projects" aria-label="Projects">
+        <h2>~/projects</h2>
+        <article id="dicey-home">
+          <h3><a href="https://github.com/dicey-dev/dicey-home">dicey-home ↗</a></h3>
+          <p>Search apps, run commands and manage workspaces from one Omarchy dashboard.</p>
+          <video
+            loop
+            muted
+            playsinline
+            controls
+            preload="metadata"
+            src="assets/dicey-home.mp4"
+            aria-label="Search for Style in Dicey Home, open the submenu and navigate back"
+          ></video>
+          <small>Recorded with sample notifications, workspaces and system details.</small>
+        </article>
+        <article id="dicey-bar">
+          <h3><a href="https://github.com/dicey-dev/dicey-bar">dicey-bar ↗</a></h3>
+          <p>Hover over the clock to reveal extra widgets without moving the time.</p>
+          <video
+            loop
+            muted
+            playsinline
+            controls
+            preload="metadata"
+            src="assets/dicey-bar.mp4"
+            aria-label="Dicey Bar workspace, expanding clock and status islands"
+          ></video>
+        </article>
+        <article id="dicey-skills">
+          <h3><a href="https://github.com/dicey-dev/dicey-skills">dicey-skills ↗</a></h3>
+          <p>Edit a skill once and use it across Claude Code, Codex and OpenCode.</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
