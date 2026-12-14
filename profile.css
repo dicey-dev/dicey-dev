@@ -3,9 +3,12 @@
   --mint: #7be0c3;
   --text: #ece6da;
   --muted: #a0a7b7;
+  --dim: #667082;
   --border: #272e3a;
   --blue: #79c0ff;
   --green: #a3df82;
+  --red: #ff859a;
+  --yellow: #e5c07b;
   font:
     13px/1.52 ui-monospace,
     "JetBrains Mono",
@@ -48,129 +51,27 @@ a:hover {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
 }
-.workspace {
-  display: grid;
-  grid-template-columns: 208px minmax(0, 1fr);
-  grid-template-areas: "identity terminal" "tree terminal";
-  gap: 10px;
-}
 .panel {
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: #121419;
 }
-.identity {
-  grid-area: identity;
-  padding: 14px;
-  font-size: 12px;
-}
-.mark {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 15px;
-  border: 1px solid var(--border);
-  background: #191d24;
-}
-h1 {
-  margin: 12px 0 2px;
-  font-size: 19px;
-  line-height: 1.2;
-  letter-spacing: -0.4px;
-}
-#bio {
-  margin: 10px 0 0;
-  color: var(--muted);
-}
-#bio::before {
-  content: "“";
-  color: var(--amber);
-}
-#bio::after {
-  content: "”";
-  color: var(--amber);
-}
-.tree {
-  grid-area: tree;
-  font-size: 12px;
-}
-.bar,
 figcaption {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   color: var(--muted);
   padding: 7px 12px;
   font-size: 11.5px;
 }
-.bar {
-  border-bottom: 1px solid var(--border);
-}
-.bar b {
-  color: var(--text);
-}
-.bar span {
-  margin-left: auto;
-}
-#files {
-  padding: 8px 6px;
-}
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-li ul {
-  margin-left: 10px;
-  padding-left: 7px;
-  border-left: 1px dashed var(--border);
-}
-.tree button {
-  padding: 2px 5px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border-radius: 5px;
-}
-.tree button::before {
-  content: "·";
-  color: var(--muted);
-}
-.tree .directory::before {
-  content: "▸";
-  color: var(--amber);
-}
-.tree .python::before {
-  content: "λ";
-}
-.tree button:hover {
-  background: #202631;
-  text-decoration: none;
-}
-.tree [aria-current] {
-  background: #382d20;
-}
-.tree [aria-current]::before {
-  content: "▾";
-}
-.tree [aria-current]::after {
-  content: "◂";
-  margin-left: auto;
-  color: var(--amber);
-}
-.tree #files > ul > li > [aria-current]::after {
-  content: "◂ cwd";
-  font-size: 10px;
-}
 
 .terminal {
-  grid-area: terminal;
   display: flex;
   flex-direction: column;
+  height: 506px;
   background: #0b0e14;
   color: #dbe4ef;
   font-size: 12.5px;
@@ -181,7 +82,7 @@ li ul {
 #output {
   flex: 1 1 0;
   min-height: 0;
-  padding: 13px;
+  padding: 14px 16px;
   overflow: auto;
   scrollbar-width: thin;
   overflow-wrap: anywhere;
@@ -206,7 +107,7 @@ li ul {
   display: block;
   width: 100%;
   height: auto;
-  margin: 7px 0;
+  margin: 8px 0;
 }
 .hint {
   color: var(--muted);
@@ -217,10 +118,99 @@ li ul {
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
+
+/* eza -lh --group-directories-first --icons=auto listing */
+.eza-wrap {
+  overflow-x: auto;
+  margin: 4px 0 8px;
+}
+.eza-table {
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.eza-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0 14px 3px 0;
+}
+.eza-table th.num,
+.eza-table td.num {
+  text-align: right;
+}
+.eza-table td {
+  padding: 1px 14px 1px 0;
+  vertical-align: middle;
+}
+.eza-table th:last-child,
+.eza-table td:last-child {
+  padding-right: 0;
+}
+.eza-d {
+  color: var(--blue);
+  font-weight: 700;
+}
+.eza-r {
+  color: var(--yellow);
+}
+.eza-w {
+  color: var(--red);
+}
+.eza-x {
+  color: var(--green);
+}
+.eza-dim {
+  color: var(--dim);
+}
+.eza-size {
+  color: var(--green);
+  font-weight: 600;
+}
+.eza-user {
+  color: var(--amber);
+}
+.eza-date {
+  color: var(--blue);
+}
+.eza-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#output .eza-table button {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+#output .eza-table button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#output .eza-table button.directory {
+  color: var(--blue);
+  font-weight: 700;
+}
+#output .eza-table button.python {
+  color: var(--green);
+}
+.eza-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -2px;
+}
+
 .entry {
   display: flex;
   align-items: center;
-  padding: 10px 13px;
+  padding: 10px 16px;
   border-top: 1px solid var(--border);
   background: #0d111a;
   border-radius: 0 0 10px 10px;
@@ -245,7 +235,7 @@ input::placeholder {
   color: #8998ad;
 }
 .fault {
-  color: #ff859a;
+  color: var(--red);
 }
 @media (prefers-reduced-motion: no-preference) {
   .crash {
@@ -273,9 +263,6 @@ canvas {
 }
 canvas:focus-visible {
   outline-offset: -3px;
-}
-figcaption {
-  justify-content: space-between;
 }
 output {
   color: #ffba94;
@@ -313,37 +300,21 @@ small {
   main {
     padding: 9px;
   }
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "identity" "terminal" "tree";
-  }
-  .identity {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 10px;
-    align-items: center;
-  }
-  h1 {
-    margin-top: 0;
-  }
-  #bio {
-    grid-column: 1/-1;
-    margin: 0;
-  }
   .terminal {
     height: clamp(345px, 85vw, 465px);
   }
+  #output {
+    padding: 11px 12px;
+  }
   .entry {
     flex-wrap: wrap;
+    padding: 9px 12px;
   }
   .entry .prompt {
     max-width: 100%;
   }
   input {
     min-width: 120px;
-  }
-  .tree button {
-    padding-block: 5px;
   }
   figcaption {
     gap: 3px;

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/profile-still.png" />
-  <img alt="Divy Vinayak’s terminal with ASCII logos, a project tree and a sunset ridge drawn from sample activity" src="./assets/profile.webp" width="100%" />
+  <img alt="Divy Vinayak’s terminal with animated ASCII logos and a sunset ridge drawn from sample activity" src="./assets/profile.webp" width="100%" />
 </picture>
 
 [Download the interactive profile](https://github.com/dicey-dev/dicey-dev/archive/refs/heads/main.zip), unzip it and open `index.html` in your browser. Try `ls`, `cd projects` or `python zen.py`. The shell runs entirely in your browser.
