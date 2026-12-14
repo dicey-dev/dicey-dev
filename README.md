@@ -1,16 +1,36 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/profile-still.png" />
-  <img alt="Divy Vinayak’s terminal with animated ASCII logos and a sunset ridge drawn from sample activity" src="./assets/profile.webp" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/fastfetch-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/fastfetch-light.svg" />
+  <img alt="fastfetch --profile dicey-dev" src="./assets/fastfetch-dark.svg" width="100%" />
 </picture>
-
-[Download the interactive profile](https://github.com/dicey-dev/dicey-dev/archive/refs/heads/main.zip), unzip it and open `index.html` in your browser. Try `ls`, `cd projects` or `python zen.py`. The shell runs entirely in your browser.
 
 ### Projects
 
-| Project | What it does | Demo |
+| Project | What it does | Stack |
 | :--- | :--- | :--- |
-| [**`dicey-home`**](https://github.com/dicey-dev/dicey-home) | Search apps, run commands and manage workspaces from one Omarchy dashboard. | [Watch Home](./assets/dicey-home.mp4) |
-| [**`dicey-bar`**](https://github.com/dicey-dev/dicey-bar) | Hover over the clock to reveal extra widgets without moving the time. | [Watch Bar](./assets/dicey-bar.mp4) |
-| [**`dicey-skills`**](https://github.com/dicey-dev/dicey-skills) | Edit a skill once and use it across Claude Code, Codex and OpenCode. | [Browse skills](https://github.com/dicey-dev/dicey-skills) |
+| [**`dicey-home`**](https://github.com/dicey-dev/dicey-home) | Search apps, run commands and manage workspaces from one Omarchy dashboard. | `QML` · `v0.2.0` |
+| [**`dicey-bar`**](https://github.com/dicey-dev/dicey-bar) | Hover over the clock to reveal extra widgets without moving the time. | `QML` · `v0.2.0` |
+| [**`dicey-skills`**](https://github.com/dicey-dev/dicey-skills) | Edit a skill once and use it across Claude Code, Codex and OpenCode. | `Python` |
 
-The mountain ridge uses sample contributions. Home’s private panels show demo content.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/dicey-dev/dicey-bar">
+        <img src="./assets/dicey-bar.webp" alt="Dicey Bar: floating-island status bar hover demo" width="100%" />
+      </a>
+      <br />
+      <sub><a href="https://github.com/dicey-dev/dicey-bar"><b>dicey-bar</b></a> · <a href="./assets/dicey-bar.mp4">full MP4</a></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/dicey-dev/dicey-home">
+        <img src="./assets/dicey-home.webp" alt="Dicey Home: command palette and search demo" width="100%" />
+      </a>
+      <br />
+      <sub><a href="https://github.com/dicey-dev/dicey-home"><b>dicey-home</b></a> · <a href="./assets/dicey-home.mp4">full MP4</a></sub>
+    </td>
+  </tr>
+</table>
+
+<p>
+  <img src="./assets/landscape.png" alt="Sunset mountain ridge drawn from sample weekly contributions" width="100%" />
+</p>
