@@ -14,11 +14,11 @@
   <tr>
     <td>
       <p>
-        <a href="https://github.com/dicey-dev/dicey-bar"><b>dicey-bar</b></a> &nbsp;·&nbsp; <code>QML</code> &nbsp;<code>v0.2.0</code><br />
-        <sub>Floating-island Omarchy status bar — tray drawer, built-in multi-monitor Displays panel, and hover-expanding center island.</sub>
+        <a href="https://github.com/dicey-dev/dicey-bar"><b>dicey-bar</b></a> &nbsp;·&nbsp; <code>QML</code> &nbsp;<code>v0.3.0</code><br />
+        <sub>Floating-island Omarchy status bar — notification waterfall, spatial workspace previews, built-in Displays panel, and hover-expanding center island.</sub>
       </p>
       <a href="https://github.com/dicey-dev/dicey-bar">
-        <img src="./assets/dicey-bar.webp" alt="Dicey Bar demo: tray drawer, Displays panel, and expanding center island" width="100%" />
+        <img src="https://raw.githubusercontent.com/dicey-dev/dicey-bar/main/docs/demos/dicey-bar.webp" alt="Dicey Bar demo: hover-expanding center island, notification waterfall center, tray drawer, and Displays panel" width="100%" />
       </a>
     </td>
   </tr>
